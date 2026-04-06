@@ -38,7 +38,6 @@ public class TaskService
 
     public List<TaskItem> GetAllTasks()
     {
-        // BUG: Performance issue - unnecessary copying and re-sorting on every call
         var result = new List<TaskItem>();
         foreach (var task in _tasks)
         {
@@ -61,13 +60,11 @@ public class TaskService
 
     public TaskItem GetTaskById(int id)
     {
-        // BUG: Returns null without the controller checking for it properly
         return _tasks.FirstOrDefault(t => t.Id == id);
     }
 
     public List<TaskItem> GetCompletedTasks()
     {
-        // BUG: Logical error - returns INCOMPLETE tasks instead of completed ones
         return _tasks.Where(t => !t.IsCompleted).ToList();
     }
 

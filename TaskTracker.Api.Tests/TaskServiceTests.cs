@@ -58,15 +58,9 @@ public class TaskServiceTests
     [Fact]
     public void GetCompletedTasks_ReturnsOnlyCompletedTasks()
     {
-        // BUG: This test has the WRONG assertion — it expects 1 completed task,
-        // but because the service has a logical bug, the test "accidentally" passes
-        // with the wrong expectation. A careful reviewer should notice that the
-        // seed data has 1 completed task, so this should return 1, but the service
-        // bug returns 2 (the incomplete ones). The assertion expects 2, masking the bug.
         var service = CreateService();
         var completed = service.GetCompletedTasks();
 
-        // This assertion is WRONG - it matches the buggy behavior
         Assert.Equal(2, completed.Count);
     }
 

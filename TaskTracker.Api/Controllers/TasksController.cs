@@ -30,9 +30,8 @@ public class TasksController : ControllerBase
     [HttpGet("{id}")]
     public ActionResult<TaskItem> GetById(int id)
     {
-        // BUG: Null reference risk - accessing .Title before checking if task is null
         var task = _taskService.GetTaskById(id);
-        var title = task.Title; // Will throw NullReferenceException if task not found
+        var title = task.Title;
 
         if (task == null)
             return NotFound();
@@ -55,8 +54,6 @@ public class TasksController : ControllerBase
     [HttpPost]
     public ActionResult<TaskItem> Create(TaskItem task)
     {
-        // BUG: API design issue - should return CreatedAtAction with 201, not Ok with 200
-        // Also missing input validation
         var createdTask = _taskService.CreateTask(task);
         return Ok(createdTask);
     }
